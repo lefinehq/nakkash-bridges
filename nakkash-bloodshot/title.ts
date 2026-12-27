@@ -115,8 +115,11 @@ function parts(scene: Scene, options: TitleOptions): [name: string, part: Scene]
   ];
 }
 
+/** Where `path` leads when a folder in it is a link, as `/tmp` is on macOS: `..` steps out of the real folder. */
+const real = (path: string): string => (existsSync(path) ? realpathSync(path) : path);
+
 const from = (folder: string, path: string): string => {
-  const way = relative(folder, resolve(path));
+  const way = relative(real(folder), real(resolve(path)));
   return isAbsolute(way) ? way : way.replaceAll("\\", "/");
 };
 
@@ -214,7 +217,10 @@ export function overShot(
   });
   const layers: Layer[] = [movie("shot", shot.path)];
   const comps = { ...((scene.comps ?? {}) as Fields) };
+  let slots: unknown;
   for (const [part, picture] of parts(scene, options)) {
+    // The title's own compositions read the film's slots, not the part's.
+    slots = picture.slots;
     const { nakkash: _, comps: __, fonts: ___, ...comp } = picture;
     comps[`title-${part}`] = comp;
     const matte = part === "back" ? { matte: "subject luma-inverted" } : {};
@@ -232,6 +238,7 @@ export function overShot(
     dur: `${length}f`,
     bg: "#000000",
     ...(scene.fonts ? { fonts: scene.fonts } : {}),
+    ...(slots ? { slots } : {}),
     comps,
     layers,
   } as Scene;

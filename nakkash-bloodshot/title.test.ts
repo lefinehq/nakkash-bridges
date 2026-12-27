@@ -43,6 +43,11 @@ test("the shot holds its last picture under a longer title", () => {
   assert.equal(film.layers[1].offset, "15f");
 });
 
+test("a composition inside the title finds its words", () => {
+  const film = overShot(scene(), "/films", shot, { set: { title: "RAW" } }) as Any;
+  assert.equal(film.slots.title.text, "RAW");
+});
+
 test("a word behind the subject is drawn below it, the rest above", () => {
   const film = overShot(scene(), "/films", shot, { behind: ["big"], mask: "/films/mask.mp4" }) as Any;
   assert.deepEqual(film.layers.map((layer: Any) => layer.id), ["shot", "title-back", "subject", "title-front"]);
