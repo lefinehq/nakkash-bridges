@@ -6,6 +6,7 @@ Skills that let your agent use a designer's project in the video tool it already
 |---|---|
 | [`nakkash-bloodshot`](nakkash-bloodshot/SKILL.md) | Designed titles over a [Bloodshot](https://github.com/anomalyco/bloodshot) 3D shot, in front of the subject or behind it |
 | [`nakkash-hyperframes`](nakkash-hyperframes/SKILL.md) | Designed titles as a composition of a [HyperFrames](https://github.com/heygen-com/hyperframes) film |
+| [`nakkash-remotion`](nakkash-remotion/SKILL.md) | Designed titles as a component of a [Remotion](https://github.com/remotion-dev/remotion) video |
 
 ```sh
 npx skills add lefinehq/nakkash-bridges
